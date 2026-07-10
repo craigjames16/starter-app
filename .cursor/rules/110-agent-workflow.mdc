@@ -1,0 +1,42 @@
+---
+description: Standard agent workflow for building and modifying this kit
+alwaysApply: true
+---
+
+# Agent Workflow
+
+Follow this loop for every non-trivial task in Cursor Ship Kit.
+
+## 1. Read first
+
+- Relevant `.cursor/rules/*.mdc` for the files you will touch
+- Related docs in `docs/setup/`, `docs/prds/`, `docs/playbooks/`
+- Existing implementation in `starter-app/`
+
+## 2. Plan
+
+- State goal, files to change, and risks
+- For schema, billing, or MCP changes: summarize before applying
+- Wait for user approval before major or destructive changes
+
+## 3. Implement in phases
+
+- Small, verifiable increments
+- One concern per commit-sized chunk
+- Match existing conventions (naming, imports, folder structure)
+
+## 4. Verify
+
+- `npm run typecheck && npm run lint && npm run build` in `starter-app/`
+- Manual checks from relevant checklist in `docs/checklists/`
+- `/api/health` for service mode after env changes
+
+## 5. Document
+
+- Update docs when behavior, env vars, or setup steps change
+- Add/update tests for new `lib/` logic
+- End with a summary: files changed, risks, follow-up items
+
+## Prompts
+
+Reusable task prompts live in `prompts/` — use or adapt them for structured work.

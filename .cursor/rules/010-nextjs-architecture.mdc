@@ -1,0 +1,39 @@
+---
+description: Next.js App Router architecture — server components, route groups, thin handlers
+globs: starter-app/app/**,starter-app/components/**
+alwaysApply: false
+---
+
+# Next.js Architecture
+
+## Route groups
+
+- `(marketing)/` — public pages, no auth required
+- `(auth)/` — login, signup, password flows
+- `(app)/` — protected app shell; gate in `layout.tsx` with `requireUser()`
+- `(admin)/` — admin shell; gate in `layout.tsx` with `requireAdmin()`
+
+## Server-first
+
+- Default to Server Components. Add `"use client"` only for interactivity.
+- Fetch data in server components or route handlers, not in client effects for initial load.
+- Use `@/lib/auth/guards` for access control in layouts and route handlers.
+
+## API routes
+
+- Validate input with zod at the boundary.
+- Return consistent JSON error shapes `{ error: string }`.
+- Stripe webhook: preserve raw body for signature verification.
+
+## Do not
+
+- Put Stripe or Supabase service-role calls in client components.
+- Duplicate auth checks only in middleware — layouts must also enforce access.
+- Add business logic directly in `page.tsx` files beyond composition.
+
+## File placement
+
+- UI: `components/ui/` (primitives), `components/{domain}/` (feature components)
+- Logic: `lib/{domain}/`
+- Types: `types/`
+- Config: `config/`

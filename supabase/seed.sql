@@ -1,0 +1,3 @@
+-- Dev seed data (optional). Run only in local/dev environments.
+-- Example: promote a test admin after manual signup
+-- UPDATE public.profiles SET role = 'admin' WHERE email = 'you@example.com';

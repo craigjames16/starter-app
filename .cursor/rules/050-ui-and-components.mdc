@@ -1,0 +1,37 @@
+---
+description: UI components, Tailwind conventions, accessibility, and loading states
+globs: starter-app/components/**,starter-app/app/**/*.tsx
+alwaysApply: false
+---
+
+# UI & Components
+
+## Component layers
+
+- `components/ui/` — primitives (Button, Input, Card, Badge). No business logic.
+- `components/layout/` — shells (marketing header, app sidebar, admin nav).
+- `components/{domain}/` — feature components (billing, admin, ai, auth).
+
+## Styling
+
+- Tailwind CSS v4 with design tokens in `globals.css`.
+- Use `cn()` from `lib/utils.ts` for conditional classes.
+- Support light/dark via CSS variables.
+
+## UX requirements
+
+- Every data-fetching view needs loading, empty, and error states.
+- Forms: label + input + inline validation message.
+- Destructive actions: confirm dialog or explicit confirmation step.
+
+## Accessibility
+
+- Semantic HTML (`button` vs `div`, proper headings).
+- Focus visible on interactive elements.
+- Form inputs must have associated labels.
+
+## Do not
+
+- Inline large style blocks when reusable patterns exist.
+- Fetch secrets or entitlements in client components — pass from server parent.
+- Copy-paste UI primitives — extend `components/ui/` instead.

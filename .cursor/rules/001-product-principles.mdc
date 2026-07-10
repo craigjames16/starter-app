@@ -1,0 +1,42 @@
+---
+description: Core product principles for Cursor Ship Kit — non-negotiable architecture and safety defaults
+alwaysApply: true
+---
+
+# Product Principles
+
+This kit ships a production-minded solo-user SaaS. Follow these principles in every change.
+
+## Source of truth
+
+- **Auth**: server-side session checks (`requireUser`, `requireAdmin`). Never trust client-only auth state for access control.
+- **Billing**: Stripe webhooks update the database. UI reads DB state. Never trust client-side subscription status.
+- **Data**: Supabase RLS protects user-owned rows. Service-role client is server-only and scoped.
+
+## Solo-user model
+
+- Subscriptions belong to the authenticated user (`user_id`), not organizations.
+- Design for one user account owning their profile, subscription, and product data.
+
+## Mock-first development
+
+- The app must run without Supabase or Stripe keys.
+- Use mock providers when keys are missing. Check `/api/health` for service modes.
+
+## Code organization
+
+- Keep business logic in `lib/`, not in page components.
+- Route handlers stay thin: validate input, call `lib/`, return response.
+- Config lives in `config/` (billing, site, navigation).
+
+## Change discipline
+
+- Read relevant docs and rules before implementing.
+- Summarize planned changes before migrations or external service writes.
+- Update docs and tests after meaningful changes.
+- Ask before destructive operations (drops, deletes, production changes).
+
+## Email
+
+- Auth emails (signup confirmation, password reset) are sent by Supabase's built-in mailer.
+- Redirect URLs must include `/auth/callback` so Supabase can exchange the auth `code` for a session.

@@ -1,0 +1,37 @@
+---
+description: Testing standards, typecheck, lint, and quality gates
+globs: starter-app/tests/**,starter-app/**/*.test.ts,starter-app/**/*.test.tsx
+alwaysApply: false
+---
+
+# Testing & Quality
+
+## Required checks
+
+- `npm run typecheck` — must pass before marking work complete
+- `npm run lint` — must pass
+- `npm run build` — must pass for release-ready changes
+
+## What to test
+
+- **Unit**: entitlements, env parsing, billing status mapping, role checks, webhook routing
+- **Integration**: webhook handler DB upserts, auth guard behavior, contact API
+- **E2E (optional)**: auth smoke, admin gate redirect
+
+## Conventions
+
+- Use mock providers in tests — never hit live Stripe or Supabase in CI.
+- Colocate unit tests in `tests/unit/` mirroring `lib/` structure.
+- Name tests by behavior: `returns false when subscription is canceled`.
+
+## After meaningful changes
+
+- Update relevant checklist in `docs/checklists/`.
+- Add or extend tests for new business logic in `lib/`.
+- Document manual QA steps if automated coverage is not feasible.
+
+## Do not
+
+- Skip tests for entitlement or permission logic.
+- Commit with type errors or lint errors.
+- Add tests that only assert framework behavior (e.g., "renders without crash" with no assertion).

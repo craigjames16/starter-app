@@ -1,0 +1,36 @@
+---
+description: MCP safety model — read before write, test mode default, approval gates
+alwaysApply: true
+---
+
+# MCP Safety
+
+## Three modes
+
+1. **Read-only (default)** — list, inspect, diagnose. No mutations.
+2. **Dev-write** — create/update test resources after explicit user approval.
+3. **Production-review** — read-only against production for diagnosis; writes require itemized confirmation.
+
+## Before any MCP write
+
+1. Confirm which project/account is connected (echo project ref or Stripe account mode).
+2. Summarize the intended change and affected local files.
+3. Wait for explicit user approval.
+4. Execute the smallest change possible.
+5. Verify the result and report back.
+
+## Service-specific rules
+
+- **Supabase**: confirm project ref before migrations. Re-list tables after apply.
+- **Stripe**: test mode only by default. Never refund, cancel, delete products, or change live prices without explicit approval.
+
+## Never
+
+- Paste API keys or secrets into chat or commit them to config files.
+- Access production customer data by default.
+- Run destructive MCP operations without confirmation.
+
+## Reference
+
+- Full workflow: `docs/mcp/04-mcp-safety.md`
+- ADR: `docs/decisions/008-mcp-safety-model.md`

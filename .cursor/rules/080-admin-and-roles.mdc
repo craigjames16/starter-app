@@ -1,0 +1,33 @@
+---
+description: Admin routes, role management, audit logging, and service-role usage
+globs: starter-app/app/(admin)/**,starter-app/components/admin/**,starter-app/lib/permissions/**
+alwaysApply: false
+---
+
+# Admin & Roles
+
+## Access control
+
+- Admin routes live under `(admin)/` with `requireAdmin()` in layout.
+- Role stored on `profiles.role` (`user` | `admin`).
+- Middleware may redirect, but layout guard is mandatory (defense in depth).
+
+## Service-role reads
+
+- Admin user lists and cross-user data use `lib/supabase/admin.ts` only inside server code behind `requireAdmin()`.
+- Never return service-role query results directly to client without filtering sensitive fields.
+
+## Role changes
+
+- Role updates via server action only, never client-side Supabase writes.
+- Every role change writes an `admin_audit_events` row with actor, target, and action.
+
+## Bootstrap
+
+- First admin can be seeded via `ADMIN_BOOTSTRAP_EMAIL` env var on signup (Phase 6).
+
+## Do not
+
+- Check admin status only in client components.
+- Allow users to self-promote to admin.
+- Skip audit logging for destructive admin actions.
